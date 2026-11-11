@@ -1,5 +1,261 @@
 # Diário de Desenvolvimento — Na Nota
 
+## Dia 1 — 02/11/2026
+### Criação do protótipo e primeiro contato com Vibe Coding
+
+### 1. Objetivo
+
+Criar a primeira versão de uma aplicação para gerenciamento de vendas fiado em pequenos estabelecimentos comerciais, utilizando uma ferramenta de inteligência artificial para acelerar o desenvolvimento.
+
+O objetivo inicial era transformar uma ideia de solução em um protótipo funcional, explorando o desenvolvimento de aplicações por meio de instruções em linguagem natural.
+
+### 2. Ferramenta utilizada
+
+- Bolt — ferramenta de desenvolvimento assistido por inteligência artificial.
+
+Inicialmente, houve uma tentativa de utilização do Replit, mas problemas técnicos impediram a continuidade. O desenvolvimento foi então transferido para o Bolt.
+
+### 3. Atividades realizadas
+
+- Criação do projeto inicial no Bolt.
+- Definição da proposta de uma aplicação para controle de vendas fiado.
+- Geração da primeira interface a partir de instruções em linguagem natural.
+- Exploração da interface e das funcionalidades geradas.
+- Renomeação do projeto para **Na Nota**.
+
+O nome foi escolhido com referência à expressão popular "Bota na nota", utilizada em estabelecimentos comerciais do interior da Bahia para indicar que uma compra será registrada para pagamento posterior.
+
+### 4. Resultado da implementação
+
+O Bolt gerou uma interface inicial contendo:
+
+- Menu lateral de navegação.
+- Indicadores gerais.
+- Tabela de clientes.
+- Informações financeiras demonstrativas.
+- Modal de cadastro e interações iniciais.
+
+A primeira versão apresentou uma interface visual mais completa do que o esperado para um primeiro exercício.
+
+### 5. Primeiras observações técnicas
+
+Durante a exploração, foram identificadas algumas características importantes:
+
+- A ferramenta gera e modifica arquivos do projeto.
+- É possível solicitar alterações por linguagem natural e também editar o código manualmente.
+- Os dados apresentados inicialmente eram fictícios.
+- A aparência de uma funcionalidade não significa necessariamente que todas as suas operações estejam implementadas.
+- O Bolt apresentou um plano de implementação sem aguardar uma aprovação explícita antes de iniciar a geração.
+
+Essa última observação reforçou a importância de fornecer instruções claras e acompanhar as alterações realizadas pela IA.
+
+### 6. Aprendizados
+
+O primeiro dia permitiu compreender o conceito inicial de **Vibe Coding**: utilizar linguagem natural e ferramentas de IA para acelerar a criação e a modificação de aplicações.
+
+Também ficou evidente que a IA pode reduzir o tempo necessário para construir uma primeira versão, mas não elimina a necessidade de compreender o código, definir requisitos e validar o comportamento do sistema.
+
+### 7. Resultado do dia
+
+Primeiro protótipo do Na Nota criado, com interface visual e estrutura inicial de uma aplicação de controle de fiado.
+
+---
+
+## Dia 2 — 03/11/2026
+### Engenharia reversa e compreensão da aplicação gerada pela IA
+
+### 1. Objetivo
+
+Investigar como o Bolt construiu a primeira versão do Na Nota, identificando as tecnologias utilizadas, a organização dos arquivos, a estrutura dos dados e o funcionamento das principais interações.
+
+A proposta foi evitar a implementação de novas funcionalidades nesse dia e priorizar a compreensão do código existente.
+
+### 2. Tecnologias identificadas
+
+Após análise do projeto, foram identificadas as seguintes tecnologias:
+
+- React — construção da interface e gerenciamento de componentes.
+- TypeScript — tipagem e organização do código.
+- Vite — ambiente de desenvolvimento e ferramenta de build.
+- Tailwind CSS — estilização da aplicação.
+- Lucide React — biblioteca de ícones.
+
+Também foram identificadas as fontes DM Sans e Manrope na interface.
+
+### 3. Estrutura inicial analisada
+
+Foram identificados os principais arquivos:
+
+- `src/App.tsx` — componente principal, contendo grande parte da interface, indicadores, tabela e interações.
+- `src/index.css` — estilos globais.
+- `src/main.tsx` — inicialização da aplicação React.
+- `index.html` — documento HTML de entrada.
+- `package.json` — dependências e scripts do projeto.
+
+### 4. Investigação do funcionamento
+
+A análise foi direcionada principalmente para:
+
+- Organização da lista de clientes.
+- Uso do estado do React (`useState`).
+- Atualização dos dados por meio de funções de estado (`setClients`).
+- Utilização de métodos como `map` e `filter`.
+- Funcionamento do botão de cadastro.
+- Comunicação entre a interface principal e os modais.
+
+Foi identificado que os clientes demonstrativos estavam definidos diretamente no código, dentro de `src/App.tsx`, e que as alterações realizadas eram mantidas no estado da aplicação.
+
+### 5. Persistência dos dados
+
+Um dos principais pontos investigados foi a diferença entre os dados iniciais, o estado da aplicação e o armazenamento permanente.
+
+Foi constatado que:
+
+- Os dados iniciais eram definidos no código.
+- Os novos dados eram mantidos temporariamente na memória por meio do estado do React.
+- Não havia banco de dados conectado.
+- Não havia persistência em armazenamento local.
+- Ao atualizar a página, as alterações realizadas durante a sessão eram perdidas.
+
+Isso demonstrou que a aplicação possuía interações funcionais, mas ainda não contava com uma estrutura de armazenamento permanente.
+
+### 6. Aprendizados
+
+O segundo dia foi importante para compreender que uma aplicação gerada por IA precisa ser analisada além da interface visual.
+
+Entre os principais aprendizados:
+
+- O React utiliza estados para controlar informações e atualizar a interface.
+- Os dados podem estar presentes na aplicação sem estarem armazenados permanentemente.
+- A atualização da página pode eliminar informações mantidas apenas em memória.
+- Métodos como `map` e `filter` permitem trabalhar com listas sem modificar diretamente os dados originais.
+- A organização dos arquivos influencia a manutenção e a evolução do projeto.
+
+### 7. Resultado do dia
+
+Foi realizado um primeiro mapeamento técnico do Na Nota, identificando sua stack, os principais arquivos, a localização dos dados e as limitações da implementação inicial.
+
+A partir dessa análise, ficou estabelecida uma diretriz para as próximas etapas: compreender a implementação proposta pela IA antes de solicitar novas funcionalidades.
+
+---
+
+## Dia 3 — 05/11/2026
+### Cadastro de clientes e consulta de detalhes
+
+### 1. Objetivo
+
+Evoluir o protótipo inicial, tornando mais funcional o gerenciamento de clientes.
+
+O trabalho foi direcionado para duas funcionalidades:
+
+- Cadastro de novos clientes.
+- Consulta dos detalhes de clientes já cadastrados.
+
+A implementação deveria preservar o layout existente e manter a simplicidade da aplicação, sem introduzir regras financeiras ainda não previstas.
+
+### 2. Decisões e requisitos definidos
+
+Antes da implementação, foram estabelecidas as seguintes regras:
+
+**Cadastro de clientes**
+
+- Nome obrigatório.
+- Telefone opcional.
+- Novos clientes começam com saldo devedor igual a zero.
+- Novos clientes começam com limite de crédito igual a zero.
+- O cadastro deve validar os campos antes de confirmar a operação.
+- Cancelar ou fechar o formulário não deve cadastrar o cliente.
+
+**Consulta de detalhes**
+
+A partir do botão de três pontos na tabela de clientes, deveria ser possível consultar:
+
+- Nome.
+- Telefone.
+- Saldo devedor.
+- Limite de crédito.
+- Crédito disponível.
+
+O crédito disponível seria apresentado a partir da diferença entre o limite e o saldo devedor.
+
+### 3. Implementação
+
+O Bolt foi orientado a implementar as funcionalidades respeitando a estrutura existente.
+
+Foram considerados os seguintes aspectos:
+
+- Utilização do identificador do cliente (`client.id`) para localizar e relacionar os registros.
+- Inclusão do novo cliente na lista existente.
+- Atualização da interface após o cadastro.
+- Validação dos campos obrigatórios.
+- Preservação do layout e das interações já existentes.
+
+A implementação permaneceu baseada no estado do React, sem introduzir banco de dados ou `localStorage`.
+
+### 4. Limites do escopo
+
+Algumas funcionalidades foram deliberadamente deixadas de fora:
+
+- Edição dos dados cadastrais.
+- Alteração manual do saldo devedor.
+- Regras automáticas de atualização de status.
+- Cálculos financeiros mais complexos.
+- Persistência permanente dos dados.
+
+A edição das informações do cliente foi reservada para uma etapa posterior, evitando ampliar excessivamente o escopo da implementação.
+
+### 5. Validação e acompanhamento da IA
+
+O processo de desenvolvimento priorizou a análise das alterações solicitadas ao Bolt, observando:
+
+- Quais arquivos foram modificados.
+- Como o identificador do cliente era utilizado.
+- Como o novo cadastro era incorporado à lista.
+- Como a interface era atualizada.
+- Quais validações impediam cadastros incompletos.
+- Quais limitações permaneciam na aplicação.
+
+A intenção foi compreender não apenas o resultado visual, mas também a lógica utilizada para implementar as funcionalidades.
+
+### 6. Aprendizados
+
+O terceiro dia permitiu aprofundar conceitos importantes:
+
+- Identificação de registros por meio de IDs.
+- Diferença entre nome de uma pessoa e identificador de um registro.
+- Utilização do estado do React para manter e atualizar listas.
+- Validação de formulários.
+- Separação entre consulta e edição de informações.
+- Importância de definir regras de negócio antes de solicitar uma implementação à IA.
+
+Também foi reforçada a necessidade de delimitar o escopo de cada funcionalidade para evitar que a IA implemente comportamentos não solicitados.
+
+### 7. Resultado do dia
+
+O Na Nota avançou de um protótipo predominantemente visual para uma aplicação com funcionalidades de cadastro e consulta de clientes.
+
+A estrutura ainda não possuía persistência permanente, mas já permitia trabalhar com registros de clientes e visualizar suas informações de maneira mais organizada.
+
+---
+
+## Considerações sobre os três primeiros dias
+
+Os três primeiros dias estabeleceram a base do desenvolvimento do Na Nota.
+
+| Dia | Etapa | Principal resultado |
+|---|---|---|
+| 1 | Criação do protótipo | Primeira interface gerada com IA |
+| 2 | Engenharia reversa | Compreensão da stack, dos arquivos e dos dados |
+| 3 | Cadastro e consulta | Primeiras funcionalidades de gerenciamento de clientes |
+
+### Evolução do processo de desenvolvimento
+
+O desenvolvimento começou com a utilização da IA para gerar uma primeira versão da aplicação. Em seguida, o foco passou para a compreensão do código produzido e, posteriormente, para a implementação de funcionalidades com requisitos e regras definidos.
+
+Essa evolução representa uma mudança importante na forma de utilizar ferramentas de IA: em vez de apenas solicitar a criação de uma aplicação, passou-se a conduzir o desenvolvimento por meio de requisitos, análise técnica, decisões de escopo e validação das implementações.
+
+**Princípio adotado no projeto:** a IA atua como ferramenta de apoio ao desenvolvimento, enquanto a definição dos requisitos, a avaliação das decisões e a validação do resultado fazem parte do processo de aprendizagem e responsabilidade do desenvolvedor.
+
 ## Dia 4 — 07/11/2026
 
 ### 1. Objetivo
