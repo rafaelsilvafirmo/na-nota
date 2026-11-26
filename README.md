@@ -12,6 +12,18 @@ O nome faz referência à expressão popular "Bota na nota", utilizada em estabe
 
 Desenvolver uma aplicação simples e intuitiva que ajude pequenos comerciantes a organizar suas vendas fiado, acompanhar valores pendentes e consultar o histórico financeiro de cada cliente.
 
+## 📸 Demonstração
+
+### Dashboard
+![Dashboard](docs/screenshots/dashboard-desktop.png)
+
+### Gestão de clientes
+![Lista de clientes](docs/screenshots/clientes-desktop.png)
+
+### Experiência mobile
+![Lista de clientes mobile](docs/screenshots/clientes-mobile.png)
+![Movimentação mobile](docs/screenshots/movimentacao-mobile.png)
+
 ## Funcionalidades implementadas
 
 - **Listagem de clientes:** visualização dos clientes cadastrados e seus respectivos saldos.
